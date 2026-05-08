@@ -1,0 +1,69 @@
+# postage-accrual config.yaml
+# Edit this file for each month-close run
+
+# ── Entity ────────────────────────────────────────────────────────────────────
+entity_name: "Your Company"         # Used in CPA narrative output
+
+# ── Accounting ────────────────────────────────────────────────────────────────
+accounting_basis: accrual
+month_end_date: "2026-04-30"
+reversal_date_rule: first_of_month  # first_of_month | first_business_day
+
+# ── Materiality ───────────────────────────────────────────────────────────────
+min_accrual_amount: 5.00
+
+# ── Accrual Window ────────────────────────────────────────────────────────────
+accrual_window_days: 7              # Days back from month-end to capture
+
+# ── QBO Chart of Accounts ─────────────────────────────────────────────────────
+# Run setup_qbo_accounts.py to create accounts and populate qboId values
+accounts:
+  shipping_expense:
+    - name: "Expenses:Shipping:FedEx:HomeDelivery"
+      carrierCode: "fedex"
+      serviceCode: "fedex_home_delivery"
+      qboId: "TBD"
+    - name: "Expenses:Shipping:FedEx:Ground"
+      carrierCode: "fedex"
+      serviceCode: "fedex_ground"
+      qboId: "TBD"
+    - name: "Expenses:Shipping:FedEx:2Day"
+      carrierCode: "fedex"
+      serviceCode: "fedex_2day"
+      qboId: "TBD"
+    - name: "Expenses:Shipping:UPS:Ground"
+      carrierCode: "ups"
+      serviceCode: "ups_ground"
+      qboId: "TBD"
+    - name: "Expenses:Shipping:USPS:GroundAdvantage"
+      carrierCode: "stamps_com"
+      serviceCode: "usps_ground_advantage"
+      qboId: "TBD"
+    - name: "Expenses:Shipping:Other"
+      carrierCode: "other"
+      serviceCode: ""
+      qboId: "TBD"
+  accrued_liability:
+    name: "Liabilities:AccruedShipping"
+    qboId: "TBD"
+
+# ── Prepaid Carriers (excluded from accrual pipeline) ─────────────────────────
+prepaid_carriers:
+  - ups_walleted
+
+# ── Carrier Delivery Estimation ───────────────────────────────────────────────
+carrier_delivery_days:
+  fedex_home_delivery: 3
+  fedex_ground: 5
+  fedex_2day: 2
+  fedex_overnight: 1
+  ups_ground: 5
+  ups_2day: 2
+  ups_overnight: 1
+  stamps_com: 5
+  usps_ground_advantage: 5
+  usps_priority: 3
+  default: 5
+
+# ── Batch Processing ──────────────────────────────────────────────────────────
+claude_batch_size: 25
