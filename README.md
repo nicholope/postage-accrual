@@ -152,13 +152,6 @@ Prepaid wallet labels (billed at purchase via ShipStation wallet) are excluded �
 
 ---
 
-## Related
-
-- [ledger-draw](https://github.com/nicholope/ledger-draw) — Lender draw request automation
-- [ledger-k1](https://github.com/nicholope/ledger-k1) — K-1 data prep for real estate partnerships
-
----
-
 ## License
 
 MIT
